@@ -19,9 +19,8 @@ class TestMailDebrand(common.TransactionCase):
                 "reply_to": "contact@example.com",
             }
         )
-        lang_nl = cls.env.ref("base.lang_nl")
-        if not lang_nl.active:
-            lang_nl.toggle_active()
+        # activate and load the translations (replaces toggle_active, gone in 20)
+        cls.env["res.lang"]._activate_and_install_lang("nl_NL")
 
     def test_debrand_binary_value(self):
         """

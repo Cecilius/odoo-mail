@@ -14,9 +14,9 @@ class TestMailDebrandSignup(TransactionCase):
         template = self.env.ref(
             "auth_signup.set_password_email",
         )
-        self.assertIn("www.odoo.com", template.body_html)
+        # Odoo 20 template: "uses <a href="https://odoo.com">Odoo</a> to run its business"
+        self.assertIn("odoo.com", template.body_html)
         self.assertIn("Accept invitation", template.body_html)
-        self.assertIn("to discover the tool", template.body_html)
 
         mail_id = template.send_mail(self.env.user.id)
         body = self.env["mail.mail"].browse(mail_id).body_html
@@ -24,5 +24,4 @@ class TestMailDebrandSignup(TransactionCase):
         # The essential button is preserved
         self.assertIn("Accept invitation", body)
         # But at least part of the branding was removed
-        self.assertNotIn("www.odoo.com", body)
-        self.assertNotIn("to discover the tool", body)
+        self.assertNotIn("odoo.com", body)
