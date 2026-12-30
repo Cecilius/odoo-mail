@@ -17,6 +17,15 @@ E-mails are cleaned in two places: when a template is rendered (`_render_templat
 
 Any link that contains `odoo.com` is removed from the layout around the message, together with the text directly before it in the same paragraph (meant for "Powered by") and the text directly after it. So do not put a link to odoo.com in a mail template or a mass mailing: only the text typed in a message is protected. A mail that also has a link to `dev.odoo.com` is left alone completely.
 
+## Change list
+
+Newest version first. Versions that start with 19 are from before the move to Odoo 20.
+
+| Version | Date | What changed |
+|---|---|---|
+| 20.0.1.0.1 | 2026-12-04 | Moved to Odoo 20, no change in behaviour recorded. |
+| 19.0.1.0.1 | 2025-12-27 | First version: no Odoo advertising in e-mails. |
+
 ## Reference
 
 "Called by" is found by reading the code of all our modules, not Odoo's. A question mark: several models have a function with this name and the code does not show which one is meant.
